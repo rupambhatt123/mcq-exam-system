@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DASHBOARD</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+    
+    <h3>WELCOME  <span id="username"></span></h3>
+    <button class="btn btn-success mt-3" onClick="startExam()">START EXAM</button>
+    <button class="btn btn-success mt-3" onClick="logout()">Logout</button>
+    </div>
+    <script>
+        let user=JSON.parse(localStorage.getItem("user"));
+        if(user){
+            document.getElementById("username").innerHTML=user.name;
+        }
+        function startExam(){
+            window.location="exam.html";
+        }
+        function logout(){
+            localStorage.removeItem("loggedIn");
+            window.location="login.html";
+        }
+    </script>
+</body>
+</html>

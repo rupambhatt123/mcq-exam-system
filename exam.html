@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Exam</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-4">
+<div class="card p-4 shadow">
+
+<h4>Time Left: <span id="timer" class="text-danger"></span></h4>
+<hr>
+
+<h5 id="question"></h5>
+<div id="options"></div>
+
+<div class="mt-3 d-flex justify-content-between">
+<button class="btn btn-secondary" onclick="previousQuestion()">Previous</button>
+<button class="btn btn-primary" onclick="nextQuestion()">Next</button>
+<button class="btn btn-success" onclick="submitExam()">Submit</button>
+</div>
+
+</div>
+</div>
+
+<script>
+
+let questions=[
+{question:"What is HTML?",options:["Programming","Markup","DB","Server"],answer:1},
+{question:"CSS stands for?",options:["Style","Cascading Style Sheet","Color","Code"],answer:1},
+{question:"JS company?",options:["Google","Netscape","IBM","Meta"],answer:1},
+{question:"Array method?",options:["push()","add()","insert()","create()"],answer:0},
+{question:"Image tag?",options:["img","image","pic","photo"],answer:0},
+{question:"Loop runs once?",options:["for","while","do while","foreach"],answer:2},
+{question:"Database?",options:["MySQL","HTML","CSS","React"],answer:0},
+{question:"Backend?",options:["HTML","CSS","Python","Bootstrap"],answer:2},
+{question:"Equality?",options:["=","==","===","!="],answer:1},
+{question:"Remove last?",options:["pop()","push()","shift()","slice()"],answer:0},
+{question:"Link tag?",options:["a","p","h1","div"],answer:0},
+{question:"Console print?",options:["log()","print()","echo()","show()"],answer:0},
+{question:"Framework?",options:["Bootstrap","HTML","CSS","SQL"],answer:0},
+{question:"Logical AND?",options:["||","&&","!","&"],answer:1},
+{question:"Comment?",options:["//","##","**","--"],answer:0},
+{question:"Variable keyword?",options:["int","var","char","float"],answer:1},
+{question:"Event click?",options:["onhover","onclick","onchange","onmove"],answer:1},
+{question:"Multiple values?",options:["String","Array","Number","Boolean"],answer:1},
+{question:"JS library?",options:["React","Laravel","Django","Flask"],answer:0},
+{question:"Not datatype?",options:["String","Number","Boolean","Float"],answer:3}
+];
+
+let current=0;
+let selected=[];
+let time=120;
+let interval;
+
+loadQuestion();
+startTimer();
+
+function loadQuestion(){
+document.getElementById("question").innerText=
+"Q"+(current+1)+". "+questions[current].question;
+
+let html="";
+for(let i=0;i<questions[current].options.length;i++){
+html+=`<div class="form-check">
+<input class="form-check-input" type="radio" name="opt" value="${i}"
+${selected[current]==i?"checked":""}>
+<label class="form-check-label">${questions[current].options[i]}</label>
+</div>`;
+}
+document.getElementById("options").innerHTML=html;
+}
+
+function saveAns(){
+let opts=document.getElementsByName("opt");
+for(let i=0;i<opts.length;i++){
+if(opts[i].checked){
+selected[current]=i;
+}
+}
+}
+
+function nextQuestion(){
+saveAns();
+if(current<questions.length-1){
+current++;
+loadQuestion();
+}
+}
+
+function previousQuestion(){
+saveAns();
+if(current>0){
+current--;
+loadQuestion();
+}
+}
+
+function startTimer(){
+interval=setInterval(()=>{
+let min=Math.floor(time/60);
+let sec=time%60;
+document.getElementById("timer").innerText=
+(min<10?"0":"")+min+":"+(sec<10?"0":"")+sec;
+time--;
+if(time<0){
+clearInterval(interval);
+submitExam();
+}
+},1000);
+}
+
+function submitExam(){
+clearInterval(interval);
+saveAns();
+let score=0;
+for(let i=0;i<questions.length;i++){
+if(selected[i]==questions[i].answer){
+score++;
+}
+}
+localStorage.setItem("score",score);
+window.location="result.html";
+}
+</script>
+
+</body>
+</html>
